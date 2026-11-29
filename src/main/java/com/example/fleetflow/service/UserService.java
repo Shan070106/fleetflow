@@ -4,11 +4,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
-import java.lang.IllegalArgumentException;
 
 import com.example.fleetflow.entity.User;
 import com.example.fleetflow.enums.Role;
+import com.example.fleetflow.exception.EmailAlreadyExistsException;
+import com.example.fleetflow.exception.UserNotFoundException;
 import com.example.fleetflow.dto.UserCreateDTO;
 import com.example.fleetflow.dto.UserResponseDTO;
 import com.example.fleetflow.repository.UserRepository;
@@ -45,14 +45,18 @@ public class UserService {
                     .toList() ;
     }
 
-    public Optional<UserResponseDTO> getUserById(Long id){
+    public UserResponseDTO getUserById(Long id){
         return userRepository.findById(id)
-                    .map(this::convertToDTO);
+                    .map(this::convertToDTO)
+                    .orElseThrow(() -> new UserNotFoundException("User id is not found")
+                );
     }
 
-    public Optional<UserResponseDTO> getUserByEmail(String email){
+    public UserResponseDTO getUserByEmail(String email){
         return userRepository.findByEmail(email)
-                    .map(this::convertToDTO);
+                    .map(this::convertToDTO)
+                    .orElseThrow(() -> new UserNotFoundException("User email id is not found")
+                );
     }
 
     public List<UserResponseDTO> getUsersByRole(Role role){
@@ -72,7 +76,7 @@ public class UserService {
     public UserResponseDTO createUser(UserCreateDTO userCreateDTO){
 
         if(userRepository.existsByEmail(userCreateDTO.getEmail())){
-            throw new IllegalArgumentException("Email is already registered");
+            throw new EmailAlreadyExistsException("Email is already registered");
         }
         
         String encodedPassword = passwordEncoder.encode(userCreateDTO.getPassword());
