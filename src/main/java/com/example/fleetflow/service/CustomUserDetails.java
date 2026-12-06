@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.example.fleetflow.entity.User;
+import com.example.fleetflow.enums.Role;
 
 public class CustomUserDetails implements UserDetails{
     private final User user;
@@ -52,4 +53,7 @@ public class CustomUserDetails implements UserDetails{
         return user.isEnabled();
     } 
 
+    public Role getRole(){
+        return user.getRole();
+    }
 }

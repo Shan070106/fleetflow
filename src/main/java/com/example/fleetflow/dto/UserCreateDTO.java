@@ -25,6 +25,17 @@ public class UserCreateDTO {
 
     @NotNull (message = "Role is required")
     private Role role;
+    
+    public UserCreateDTO(
+            @NotBlank(message = "Name is required and cannot be left as blank") @Size(max = 120) String name,
+            @NotBlank(message = "Email is required and cannot be left as blank") @Email(message = "Enter a valid email address") @Size(max = 150) String email,
+            @NotBlank(message = "Password is required") @Size(min = 8, max = 100, message = "Password must be within 8 to 100 characters") String password,
+            @NotNull(message = "Role is required") Role role) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+    }
 
     public String getName() {
         return name;
