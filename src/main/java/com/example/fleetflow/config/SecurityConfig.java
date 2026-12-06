@@ -21,8 +21,8 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(req -> req
                 .requestMatchers(HttpMethod.GET, "/").permitAll()
+                .requestMatchers( "/api/auth/login","/api/auth/signup").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/users/create").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.GET, "/api/login").permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
