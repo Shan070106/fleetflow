@@ -54,7 +54,8 @@ public class User {
         user.setEmail(email);
         user.setPassword(password);
         user.setRole(role);
-
+        user.setEnabled(true);
+        
         return user;
     }
     
